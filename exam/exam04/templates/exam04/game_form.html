@@ -1,0 +1,23 @@
+{% extends "exam04/base.html" %}
+{% block title %}問題7{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+    {% if game %}
+    <h2>ゲーム更新</h2>
+    {% else %}
+    <h2>ゲーム登録</h2>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if game %}
+        <button type="submit">更新</button>
+        <a href="{% url 'exam04:game_detail' game.id %}">キャンセル</a>
+        {% else %}
+        <button type="submit">登録</button>
+        <a href="{% url 'exam04:game_list' %}">キャンセル</a>
+        {% endif %}
+    </form>
+{% endblock %}

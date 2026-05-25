@@ -1,0 +1,20 @@
+{% extends "exam04/base.html" %}
+{% block title %}{% if mode == 'create' %}登録確認{% else %}更新確認{% endif %}-ゲーム管理アプリ{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+<h2>{% if mode == 'create' %}登録確認{% else %}更新確認{% endif %}</h2>
+<p>以下の内容で{% if mode == 'create' %}登録{% else %}更新{% endif %}します。よろしいですか？</p>
+<p>タイトル: {{ game.title }}</p>
+<p>ジャンル: {{ game.genre }}</p>
+<p>価格: {{ game.price }}円</p>
+<p>説明: {{ game.description }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">{% if mode == 'create' %}登録する{% else %}更新する{% endif %}</button>
+    <a href="{% if mode == 'create' %}{% url 'exam04:game_create' %}{% else %}{% url 'exam04:game_update' game.game_id %}{% endif %}">修正する</a>
+</form>
+
+{% endblock %} 

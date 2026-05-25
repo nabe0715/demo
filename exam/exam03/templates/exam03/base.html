@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ゲーム管理アプリ{% endblock %}</title>
+</head>
+<body>
+    <h1>{% block header %}ゲーム管理アプリ{% endblock %}</h1>
+    <nav>
+        <li>
+            <a href="{% url 'exam_top:exam_top' %}">トップへ戻る</a>
+        </li>
+    </nav>
+    <hr>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

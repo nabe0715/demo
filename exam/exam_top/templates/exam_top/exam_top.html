@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Top</title>
+</head>
+<body>
+    <h1>確認テストトップページ</h1>
+    <nav>
+        <li>
+            <a href="{% url 'exam_top:exam_top' %}">トップへ戻る</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:logout' %}">ログアウト</a>
+                ようこそ、{{ user.username }}さん
+            {% else %}
+                <a href="{% url 'accounts:login' %}">ログイン</a>
+            {% endif %}
+        </li>
+    </nav>
+    <hr>
+    <ul>
+        <li><a href="{% url 'exam02:calc' 3 5 %}">問題2</a></li>
+        <li><a href="{% url 'exam03:game_list' %}">問題3</a></li>
+        <li><a href="{% url 'exam04:game_list' %}">問題4・5・6・7</a></li>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'accounts:logout' %}">問題9</a></li>
+        {% else %}
+        <li><a href="{% url 'accounts:login' %}">問題9</a></li>
+        {% endif %}
+    </ul>
+</body>
+</html>

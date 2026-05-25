@@ -1,0 +1,18 @@
+{% extends "exam04/base.html" %}
+{% block title %}問題4{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+
+<h2>ゲーム詳細</h2>
+
+<p>タイトル: {{ game.title }}</p>
+<p>ジャンル: {{ game.genre }}</p>
+<p>価格: {{ game.price }}円</p>
+<p>説明: {{ game.description }}</p>
+<p>登録日時: {{ game.created_at }}</p>
+<a href="{% url 'exam04:game_update' game.id %}">更新</a>
+<a href="{% url 'exam04:game_delete' game.id %}">削除</a>
+<a href="{% url 'exam04:game_list' %}">一覧へ戻る</a>
+{% endblock %}

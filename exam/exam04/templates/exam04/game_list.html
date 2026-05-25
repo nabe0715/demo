@@ -1,0 +1,24 @@
+{% extends "exam04/base.html" %}
+{% block title %}問題4{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+
+<h2>ゲーム一覧</h2>
+<form method="get">
+    <input type="text" name="keyword" value="{{ keyword }}">
+    <button type="submit">検索</button>
+</form>
+{%if count != 0 %}
+<p>総件数は{{ count }}件です。</p>
+{% else %}
+<p>条件に合うゲームが見つかりませんでした</p>
+{% endif %}
+<ul>
+    {% for game in games %}
+    <li><a href="{% url 'exam04:game_detail' game.id %}">{{ game.title }}</a> / {{ game.genre }} / {{ game.price }}円</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

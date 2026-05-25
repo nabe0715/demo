@@ -1,0 +1,19 @@
+{% extends "exam04/base.html" %}
+{% block title %}問題8{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+<h2>ゲーム削除確認</h2>
+<p>タイトル: {{ game.title }}</p>
+<p>ジャンル: {{ game.genre }}</p>
+<p>価格: {{ game.price }}円</p>
+<p>説明: {{ game.description }}</p>
+<p>登録日時: {{ game.created_at }}</p>
+<p>本当にこのゲームを削除してもよろしいですか？</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">削除</button>
+    <a href="{% url 'exam04:game_detail' game.id %}">キャンセル</a>
+</form>
+{% endblock %}

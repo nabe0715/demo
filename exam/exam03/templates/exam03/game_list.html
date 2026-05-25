@@ -1,0 +1,16 @@
+{% extends "exam03/base.html" %}
+{% block title %}問題3{% endblock %}
+
+{% block header %}ゲーム管理アプリ{% endblock %}
+
+{% block content %}
+
+<h2>ゲーム一覧</h2>
+
+
+<ul>
+    {% for game in games %}
+    <li>{{ game.name }} / {{ game.genre }} / {{ game.price }}円</li>
+    {% endfor %}
+</ul>
+{% endblock %}
